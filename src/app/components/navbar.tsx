@@ -20,66 +20,65 @@ export default function Navbar() {
   return (
     <header className="w-full">
 
-      <div className="bg-white h-30 flex items-center justify-center">
+      <div className="bg-white h-20 md:h-24 flex items-center justify-center">
         <Image
           src="/images/logo.png"
           alt="Hotel Ganga Regency"
           width={400}
-        height={400}
-          className="h-50 w-auto object-contain"
+          height={400}
+          className="h-40 md:h-50 w-auto object-contain"
           priority
         />
       </div>
 
-      {/* 🔽 Navbar Section */}
-      <nav className="bg-foreground border-y border-foreground/20 h-20 flex items-center">
-        <div className="max-w-7xl mx-auto px-6 w-full">
 
-          {/* Desktop Menu */}
-          <ul className="hidden md:flex justify-center items-center gap-10 lg:gap-14 text-base font-medium tracking-wide">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a
-                  href={link.href}
-                  className="transition-colors duration-200 hover:text-foreground"
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
+<nav className="bg-foreground border-y border-foreground/20">
+  <div className="max-w-7xl mx-auto px-6">
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden flex justify-end">
-            <button onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+    <div className="h-20 flex items-center justify-between md:justify-center">
 
-          {/* Mobile Menu */}
-          <div
-            className={`md:hidden overflow-hidden transition-all duration-300 ${
-              isOpen ? "max-h-96 mt-4" : "max-h-0"
-            }`}
-          >
-            <ul className="flex flex-col items-center gap-6 text-base font-medium pb-6">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="transition-colors duration-200 hover:text-foreground"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* Desktop Menu */}
+      <ul className="hidden md:flex gap-10 lg:gap-14 text-base font-medium tracking-wide">
+        {navLinks.map((link) => (
+          <li key={link.name}>
+            <a
+              href={link.href}
+              className="transition-colors duration-200 hover:text-background-secondary"
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
 
-        </div>
-      </nav>
+      {/* Mobile Toggle */}
+      <div className="md:hidden ml-auto">
+        <button onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+    </div>
 
+    {isOpen && (
+      <div className="md:hidden pb-4">
+        <ul className="flex flex-col items-center gap-6 text-base font-medium">
+          {navLinks.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="transition-colors duration-200 hover:text-background-secondary"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+  </div>
+</nav>
     </header>
   );
 }
