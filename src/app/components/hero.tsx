@@ -12,7 +12,7 @@ import { ArrowRight } from 'lucide-react';
  * white-colored text to be clearly displayed over the transitioned area.
  * 3. A responsive, single-file Next.js structure.
  */
-export default function HotelHero() {
+export default function Hero() {
   return (
     <section className="w-full bg-white relative">
       {/* 1. Background Image Container with Reduced Height
